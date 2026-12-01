@@ -7,6 +7,7 @@ import LineChart from '../../components/LineChart';
 import { colors } from '../../lib/theme';
 import { dayLabel, totalLabel } from '../../lib/format';
 import { s } from '../../styles/progress.style';
+import NetworkGate from '../../components/NetworkGate';
 
 const DAY = 24 * 60 * 60 * 1000;
 
@@ -19,7 +20,7 @@ const trendOf = (m, isNewUser) => {
     return { text: 'Same', color: colors.muted, bg: colors.cream };
 };
 
-export default function Progress() {
+function ProgressScreen() {
     const { width } = useWindowDimensions();
     const [days, setDays] = useState(14);
     const o = useQuery(api.sessions.overview, { days });
@@ -172,5 +173,14 @@ export default function Progress() {
                 )}
             </View>
         </ScrollView>
+    );
+}
+
+
+export default function Progress() {
+    return (
+        <NetworkGate>
+            <ProgressScreen />
+        </NetworkGate>
     );
 }

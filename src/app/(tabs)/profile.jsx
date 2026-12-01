@@ -10,13 +10,16 @@ import { api } from '../../../convex/_generated/api';
 import { colors } from '../../lib/theme';
 import { fullDate } from '../../lib/format';
 import { s } from '../../styles/profile.style';
+import NetworkGate from '../../components/NetworkGate';
 
 const LEVELS = ['Beginner (A2)', 'Intermediate (B1)', 'Upper-intermediate (B2)', 'Advanced (C1)'];
 const LENGTHS = [5, 10, 15, 20, 25, 30];
 
 const next = (list, current) => list[(list.indexOf(current) + 1) % list.length];
 
-export default function Profile() {
+
+
+function ProfileScreen() {
     const { signOut } = useAuth();
     const { user } = useUser();
     const me = useQuery(api.users.me);
@@ -105,5 +108,13 @@ export default function Profile() {
                 <Text style={s.signOutText}>Sign out</Text>
             </Pressable>
         </ScrollView>
+    );
+}
+
+export default function Profile() {
+    return (
+        <NetworkGate>
+            <ProfileScreen />
+        </NetworkGate>
     );
 }
