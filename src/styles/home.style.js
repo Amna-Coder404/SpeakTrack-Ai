@@ -1,324 +1,142 @@
 import { StyleSheet } from 'react-native';
-import { colors, fonts } from '../lib/theme';
+import { colors } from '../lib/theme';
 
-const styles = StyleSheet.create({
+export default StyleSheet.create({
+    screen: { flex: 1, backgroundColor: colors.cream },
+    content: { paddingBottom: 120 },
+    body: { paddingHorizontal: 20, paddingTop: 26 },
 
-    // Screen
-    screen: {
-        flex: 1,
-        backgroundColor: colors.cream,
-    },
+    rowBetween: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+    pressed: { opacity: 0.7 },
+    loader: { marginVertical: 24 },
+    empty: { color: colors.muted, fontSize: 13.5, lineHeight: 20, marginTop: 12 },
 
-    content: {
-        paddingHorizontal: 18,
-        paddingTop: 58,
-        paddingBottom: 30,
-    },
-
-    // Header
+    // Header (the one colored block)
     header: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        marginBottom: 20,
+        backgroundColor: colors.accent,
+        paddingHorizontal: 20,
+        paddingBottom: 26,
+        borderBottomLeftRadius: 28,
+        borderBottomRightRadius: 28,
     },
-    date: {
-        color: colors.muted,
-        fontSize: 12.5,
-        fontWeight: '500',
-    }, topicDescription: {
-        color: colors.muted,
-        fontSize: 11.5,
-        lineHeight: 17,
-        marginTop: 5,
-    },
+    headerTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
+    headerText: { flex: 1 },
+    date: { color: '#fff', opacity: 0.9, fontSize: 12.5 },
+    hello: { color: '#fff', fontSize: 23, fontWeight: '800', marginTop: 2 },
+    headerSubtitle: { color: '#fff', opacity: 0.9, fontSize: 13, marginTop: 2 },
 
-    headerText: {
-        flex: 1,
-    },
-    headerSubtitle: {
-        color: colors.muted,
-        fontSize: 12,
-        marginTop: 4,
-    },
-    date: {
-        color: colors.muted,
-        fontSize: 12,
-        fontWeight: '400',
-        marginBottom: 5,
-    },
-
-    hello: {
-        color: colors.dark,
-        fontSize: 23,
-        fontWeight: '800',
-        letterSpacing: -0.7,
-    },
-
-    avatar: {
-        width: 40,
-        height: 40,
-        borderRadius: 20,
-    },
-
+    avatar: { width: 46, height: 46, borderRadius: 23, borderWidth: 2, borderColor: '#fff' },
     avatarFallback: {
-        width: 40,
-        height: 40,
-        borderRadius: 20,
-        backgroundColor: colors.dark,
+        width: 46,
+        height: 46,
+        borderRadius: 23,
+        backgroundColor: '#fff',
         alignItems: 'center',
         justifyContent: 'center',
     },
+    avatarText: { color: colors.accent, fontSize: 18, fontWeight: '800' },
 
-    avatarText: {
-        color: colors.white,
-        fontSize: 15,
-        fontWeight: '700',
-    },
-
-    // Today's topic
-    topicCard: {
-        backgroundColor: colors.dark,
-        borderRadius: 24,
-        padding: 18,
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: 12,
-        marginBottom: 12,
-        minHeight: 150,
-        overflow: 'hidden',
-    },
-
-    orbContainer: {
-        alignItems: 'center',
-        justifyContent: 'center',
-    },
-
-    topicBody: {
-        flex: 1,
-    },
-
-    topicLabel: {
-        color: '#A8A49D',
-        fontSize: 10,
-        letterSpacing: 0.8,
-        fontWeight: '500',
-    },
-
-    topicTitle: {
-        fontFamily: fonts.serif,
-        color: colors.white,
-        fontSize: 24,
-        lineHeight: 27,
-        marginTop: 6,
-    },
+    topicRow: { flexDirection: 'row', alignItems: 'center', gap: 16, marginTop: 22 },
+    topicBody: { flex: 1 },
+    topicLabel: { color: '#fff', opacity: 0.9, fontSize: 12, fontWeight: '700' },
+    topicTitle: { color: '#fff', fontSize: 19, fontWeight: '800', lineHeight: 25, marginTop: 3 },
 
     startBtn: {
-        alignSelf: 'flex-start',
-        marginTop: 12,
-        backgroundColor: colors.accent,
-        borderRadius: 30,
-        paddingVertical: 9,
-        paddingHorizontal: 14,
+        marginTop: 20,
         flexDirection: 'row',
         alignItems: 'center',
+        justifyContent: 'center',
         gap: 8,
+        backgroundColor: '#fff',
+        borderRadius: 14,
+        paddingVertical: 14,
     },
-
-    startText: {
-        color: colors.white,
-        fontSize: 12,
-        fontWeight: '700',
-    },
-
-    pressed: {
-        opacity: 0.75,
-    },
-
-    // General card
-    card: {
-        backgroundColor: colors.card,
-        borderRadius: 20,
-        borderWidth: 1,
-        borderColor: colors.border,
-        padding: 16,
-    },
-
-    rowBetween: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-    },
-
-    cardLabel: {
-        color: colors.dark,
-        fontSize: 12,
-        fontWeight: '600',
-    },
+    startText: { color: colors.accent, fontSize: 16, fontWeight: '800' },
 
     // Improvement
-    pill: {
+    sectionTitle: { color: colors.text, fontSize: 18, fontWeight: '800' },
+    improve: { marginTop: 10 },
+    improveTop: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between' },
+    scoreRow: { flexDirection: 'row', alignItems: 'flex-end' },
+    bigNumber: { color: colors.text, fontSize: 48, fontWeight: '800', letterSpacing: -1 },
+    outOf: { color: colors.muted, fontSize: 14, fontWeight: '600', marginBottom: 10, marginLeft: 4 },
+
+    gainPill: {
         backgroundColor: colors.greenSoft,
-        borderRadius: 20,
-        paddingVertical: 4,
-        paddingHorizontal: 9,
-    },
-
-    pillText: {
-        color: colors.green,
-        fontSize: 10,
-        fontWeight: '700',
-    },
-
-    improveRow: {
-        flexDirection: 'row',
-        alignItems: 'flex-end',
-        gap: 10,
-        marginTop: 14,
-    },
-
-    tiny: {
-        color: colors.muted,
-        fontSize: 10,
-        marginBottom: 2,
-    },
-
-    oldNumber: {
-        color: '#A6A39D',
-        fontSize: 34,
-        fontWeight: '800',
-        lineHeight: 40,
-    },
-
-    bigNumber: {
-        color: colors.dark,
-        fontSize: 34,
-        fontWeight: '800',
-        lineHeight: 40,
-    },
-
-    improvementArrow: {
+        borderRadius: 10,
+        paddingVertical: 5,
+        paddingHorizontal: 11,
         marginBottom: 10,
     },
+    gainPillNeg: { backgroundColor: '#FBE9E5' },
+    gainText: { color: colors.green, fontSize: 13, fontWeight: '800' },
 
-    chartContainer: {
-        flex: 1,
-        alignItems: 'flex-end',
-        justifyContent: 'center',
-        paddingBottom: 5,
-    },
-
-    loader: {
-        marginVertical: 20,
-    },
-
-    empty: {
-        color: colors.muted,
-        fontSize: 12,
-        lineHeight: 19,
+    // Level bar
+    levelTrack: {
+        height: 14,
+        borderRadius: 7,
+        backgroundColor: colors.card,
         marginTop: 12,
+        overflow: 'hidden',
     },
+    levelFill: { height: 14, borderRadius: 7, backgroundColor: colors.accent },
+    levelMark: { position: 'absolute', top: 0, bottom: 0, width: 2, backgroundColor: '#fff' },
+    thumbLane: { height: 0, marginHorizontal: 0 },
+    thumbWrap: { position: 'absolute', top: -18, width: 0, alignItems: 'center' },
+    thumb: {
+        width: 22,
+        height: 22,
+        borderRadius: 11,
+        backgroundColor: '#fff',
+        borderWidth: 3,
+        borderColor: colors.accent,
+    },
+    levelLabels: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 12 },
+    levelLabel: { color: colors.muted, fontSize: 12 },
+    levelLine: { color: colors.text, fontSize: 14, lineHeight: 21, marginTop: 12 },
+    bold: { fontWeight: '800' },
+    boldAccent: { fontWeight: '800', color: colors.accent },
 
-    // Stats
+    // Stats (flat)
     statsRow: {
         flexDirection: 'row',
-        gap: 10,
-        marginTop: 10,
-    },
-
-    stat: {
-        flex: 1,
-        minHeight: 82,
-        justifyContent: 'center',
-    },
-
-    statValue: {
-        color: colors.dark,
-        fontSize: 22,
-        fontWeight: '800',
-    },
-
-    statLabel: {
-        color: colors.muted,
-        fontSize: 10,
-        marginTop: 5,
-    },
-
-    // Recent sessions
-    recentHeader: {
-        flexDirection: 'row',
         alignItems: 'center',
-        justifyContent: 'space-between',
-        marginTop: 22,
-        marginBottom: 10,
+        marginTop: 26,
+        paddingVertical: 16,
+        borderTopWidth: StyleSheet.hairlineWidth,
+        borderBottomWidth: StyleSheet.hairlineWidth,
+        borderColor: colors.border,
     },
+    stat: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10 },
+    statDivider: { width: StyleSheet.hairlineWidth, alignSelf: 'stretch', backgroundColor: colors.border, marginHorizontal: 12 },
+    statIcon: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
+    statValue: { color: colors.text, fontSize: 20, fontWeight: '800' },
+    statLabel: { color: colors.muted, fontSize: 12, marginTop: 1 },
 
-    sectionTitle: {
-        color: colors.dark,
-        fontSize: 14,
-        fontWeight: '800',
-    },
-
-    seeAll: {
-        color: colors.accent,
-        fontSize: 12,
-        fontWeight: '600',
-    },
-
+    // Recent sessions (flat rows)
+    recentHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 28 },
+    seeAll: { color: colors.accent, fontSize: 13, fontWeight: '700' },
     sessionRow: {
         flexDirection: 'row',
         alignItems: 'center',
         gap: 12,
-        marginBottom: 9,
-        padding: 12,
-        minHeight: 62,
+        paddingVertical: 14,
+        borderTopWidth: StyleSheet.hairlineWidth,
+        borderColor: colors.border,
     },
-
-    scoreBox: {
-        width: 40,
-        height: 40,
-        borderRadius: 12,
-        backgroundColor: colors.cream,
+    sessionFirst: { marginTop: 8 },
+    scoreCircle: {
+        width: 46,
+        height: 46,
+        borderRadius: 23,
+        backgroundColor: colors.greenSoft,
         alignItems: 'center',
         justifyContent: 'center',
     },
-
-    scoreText: {
-        color: colors.dark,
-        fontSize: 14,
-        fontWeight: '800',
-    },
-
-    sessionInfo: {
-        flex: 1,
-    },
-
-    sessionTopic: {
-        color: colors.dark,
-        fontSize: 12,
-        fontWeight: '700',
-    },
-
-    sessionMeta: {
-        color: colors.muted,
-        fontSize: 10,
-        marginTop: 4,
-    },
-
-    delta: {
-        color: colors.green,
-        fontSize: 12,
-        fontWeight: '800',
-    },
-
-    emptyCard: {
-        backgroundColor: colors.card,
-        borderRadius: 20,
-        borderWidth: 1,
-        borderColor: colors.border,
-        padding: 20,
-        alignItems: 'center',
-    },
+    scoreCircleDown: { backgroundColor: '#FBE9E5' },
+    scoreText: { color: colors.green, fontSize: 17, fontWeight: '800' },
+    sessionInfo: { flex: 1 },
+    sessionTopic: { color: colors.text, fontSize: 15, fontWeight: '700' },
+    sessionMeta: { color: colors.muted, fontSize: 12.5, marginTop: 2 },
+    delta: { color: colors.green, fontSize: 14, fontWeight: '800' },
 });
-
-export default styles;
