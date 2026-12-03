@@ -1,4 +1,5 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 
@@ -12,8 +13,9 @@ const ICONS = {
 
 const LABELS = { home: 'Home', progress: 'Progress', profile: 'Profile' };
 
-export default function TabBar({ state, navigation }) {
+export default function TabBar({ state }) {
     const insets = useSafeAreaInsets();
+    const router = useRouter();
 
     return (
         <View pointerEvents="box-none" style={[styles.wrap, { bottom: Math.max(insets.bottom, 12) }]}>
@@ -25,14 +27,7 @@ export default function TabBar({ state, navigation }) {
                     const focused = state.index === index;
 
                     const onPress = () => {
-                        const event = navigation.emit({
-                            type: 'tabPress',
-                            target: route.key,
-                            canPreventDefault: true,
-                        });
-                        if (!focused && !event.defaultPrevented) {
-                            navigation.navigate(route.name);
-                        }
+                        if (!focused) router.navigate(`/${route.name}`);
                     };
 
                     return (
