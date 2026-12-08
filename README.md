@@ -24,6 +24,15 @@ The app provides an interactive speaking environment where users can practice sp
 
 - **Session History:** Review previous speaking sessions and their results.
 
+
+
+## 📱 App Screenshots
+
+Explore the SpeakTrack AI application screens:
+
+![SpeakTrack App Preview](assets/speaktrack-preview.png)
+
+
 ## 🛠️ Tech Stack
 
 | Technology | Purpose |
